@@ -1,0 +1,15 @@
+{
+  "name": "inventory-api",
+  "version": "1.0.0",
+  "description": "Simple Inventory API - CSC418 DevOps Final Lab (SP23-BSE-165)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "author": "Zain Ali (SP23-BSE-165)",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}
