@@ -1,8 +1,18 @@
 const express = require('express');
+const client = require('prom-client');
 const { calculateStock } = require('./stock');
 
 const app = express();
 app.use(express.json());
+
+// Collect default Node.js process metrics (CPU, memory, event loop, GC...)
+client.collectDefaultMetrics({ prefix: 'inventory_api_' });
+
+// Q3 (b) Prometheus metrics endpoint
+app.get('/metrics', async (req, res) => {
+  res.set('Content-Type', client.register.contentType);
+  res.end(await client.register.metrics());
+});
 
 // (a) Health check
 app.get('/health', (req, res) => {
